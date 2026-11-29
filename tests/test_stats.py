@@ -22,7 +22,9 @@ def test_wilson_contains_the_observed_rate():
 
 
 def test_bootstrap_of_constant_values_is_degenerate():
-    assert bootstrap_ci([0.97] * 12) == (0.97, 0.97)
+    low, high = bootstrap_ci([0.97] * 12)
+    assert low == pytest.approx(0.97)
+    assert high == pytest.approx(0.97)
 
 
 def test_bootstrap_edge_cases():
